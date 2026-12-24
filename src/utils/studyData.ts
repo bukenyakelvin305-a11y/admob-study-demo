@@ -6,8 +6,9 @@ export interface StudyDay extends ReportDayRow {
   dayKey: string;
 }
 
-const STORAGE_KEY = 'admob-study-demo-metrics-v1';
+const STORAGE_KEY = 'admob-study-demo-metrics-v2';
 const DAY_MS = 24 * 60 * 60 * 1000;
+const TODAY_EARNINGS = 6136.34;
 
 function makeDay(date: Date, earnings: number, impressions: number, pageViews: number): StudyDay {
   const clicks = Math.round(impressions * 0.02);
@@ -23,6 +24,11 @@ function makeDay(date: Date, earnings: number, impressions: number, pageViews: n
     matchRate: 97.2,
     ecpm: earnings / impressions * 1000,
   };
+}
+
+function randomDailyIncrease(): number {
+  // Generated once when a new day is added, then persisted with that day's row.
+  return Math.round((197 + Math.random() * 34) * 100) / 100;
 }
 
 export function buildStudyData(today = new Date()): StudyDay[] {
@@ -41,24 +47,21 @@ export function buildStudyData(today = new Date()): StudyDay[] {
     rows = Array.from({ length: 30 }, (_, index) => {
       const progress = index / 29;
       const date = new Date(end.getTime() - (29 - index) * DAY_MS);
-      const variation = Math.sin(index * 1.73) * 0.035 + Math.cos(index * 0.61) * 0.018;
-      const earnings = index === 29 ? 213.25 : (142.35 + progress * 70.90) * (1 + variation);
-      const impressions = index === 29 ? 973534 : Math.round((648217 + progress * 325317) * (1 + variation));
-      const pageViews = index === 29 ? 834219 : Math.round((586431 + progress * 247788) * (1 + variation));
-      return makeDay(date, earnings, impressions, pageViews);
+      const earnings = index === 29 ? TODAY_EARNINGS : 5000 + progress * (TODAY_EARNINGS - 5000);
+      return makeDay(date, earnings, Math.round(90000 + progress * 30000), Math.round(75000 + progress * 25000));
     });
   }
 
+  rows.sort((a, b) => a.dayKey.localeCompare(b.dayKey));
   const lastKey = rows[rows.length - 1]?.dayKey;
   if (lastKey !== todayKey) {
-    const last = rows[rows.length - 1];
-    const lastDate = new Date(`${last.dayKey}T00:00:00`);
+    const lastDate = new Date(`${lastKey}T00:00:00`);
     const nextDate = new Date(lastDate.getTime() + DAY_MS);
     while (nextDate <= end) {
       const previous = rows[rows.length - 1];
       rows.push(makeDay(
         nextDate,
-        previous.earnings * 1.025,
+        previous.earnings + randomDailyIncrease(),
         Math.round(previous.impressions * 1.025),
         Math.round(previous.pageViews * 1.025)
       ));
@@ -66,11 +69,19 @@ export function buildStudyData(today = new Date()): StudyDay[] {
     }
   }
 
+  // Today's demonstration starting value is fixed at $6,136.34.
+  // Tomorrow's saved row will add a random $197.00–$231.00 to this amount.
+  const current = rows.findIndex((row) => row.dayKey === todayKey);
+  if (current >= 0) {
+    const row = rows[current];
+    rows[current] = makeDay(end, TODAY_EARNINGS, row.impressions, row.pageViews);
+  }
+
   rows = rows.slice(-90);
   try {
     if (typeof window !== 'undefined') window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
   } catch {
-    // Sample metrics remain available for the current session if storage is unavailable.
+    // The demo still works for the current session if storage is unavailable.
   }
   return rows;
 }
