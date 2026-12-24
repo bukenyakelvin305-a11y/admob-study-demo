@@ -76,8 +76,8 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
         </h1>
       </div>
 
-      <div className="border-b border-[#fce8b2] bg-[#fef7e0] px-4 py-2 text-[11px] font-medium text-[#8a5a00]">
-        DEMONSTRATION MODE · Simulated study data · Daily earnings target: $200
+      <div className="flex justify-end border-b border-[#e8eaed] bg-white px-4 py-1.5">
+        <span className="text-[10px] font-medium tracking-wide text-[#80868b]">SAMPLE DATA · PRIVATE STUDY</span>
       </div>
 
       <div className="h-[10px] bg-[#f1f3f4]" />
@@ -102,7 +102,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {`$${latest.earnings.toFixed(2)}`}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Daily study target
+                  Sample value
                 </div>
               </div>
               <Sparkline
@@ -162,7 +162,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {`${latest.matchRate.toFixed(2)}%`}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Stable study assumption
+                  Sample rate
                 </div>
               </div>
               <Sparkline
@@ -191,20 +191,6 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
               />
             </div>
 
-            <div className="flex items-center justify-between pr-1">
-              <div className="min-w-0">
-                <div className="text-[12.5px] text-[#5f6368]">Clicks</div>
-                <div className="mt-2 text-[22px] font-normal text-[#202124] tabular-nums">{formatCount(latest.clicks)}</div>
-                <div className="mt-1.5 text-[12px] text-[#188038]">CTR {(latest.clicks / latest.impressions * 100).toFixed(2)}%</div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between pl-1">
-              <div className="min-w-0">
-                <div className="text-[12.5px] text-[#5f6368]">Page views</div>
-                <div className="mt-2 text-[22px] font-normal text-[#202124] tabular-nums">{formatCount(latest.pageViews)}</div>
-                <div className="mt-1.5 text-[12px] text-[#188038]">Daily study data</div>
-              </div>
-            </div>
           </div>
         </div>
 

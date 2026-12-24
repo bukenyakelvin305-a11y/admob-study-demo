@@ -103,8 +103,8 @@ export function ReportsPage({ adUnits, onNavigate, studyData }: ReportsPageProps
         </button>
       </div>
 
-      <div className="border-b border-[#fce8b2] bg-[#fef7e0] px-4 py-2 text-[11px] font-medium text-[#8a5a00]">
-        DEMONSTRATION MODE · Simulated study data, not live Google AdMob account data
+      <div className="flex justify-end border-b border-[#e8eaed] bg-white px-4 py-1.5">
+        <span className="text-[10px] font-medium tracking-wide text-[#80868b]">SAMPLE DATA · PRIVATE STUDY</span>
       </div>
 
       {/* Date filter */}
