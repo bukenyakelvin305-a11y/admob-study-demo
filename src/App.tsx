@@ -30,7 +30,6 @@ import {
   PolicyCenterPage,
   SettingsPage,
 } from './pages/AccountPages';
-import { buildStudyData } from './utils/studyData';
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>('overview');
@@ -38,10 +37,6 @@ export default function App() {
 
   const [apps, setApps] = useState<AppItem[]>(INITIAL_APPS);
   const [adUnits, setAdUnits] = useState<AdUnitItem[]>(INITIAL_AD_UNITS);
-  const studyData = buildStudyData();
-  const latestStudyDay = studyData[studyData.length - 1];
-  const studyAdUnits = adUnits.map((unit) => ({ ...unit, earnings: latestStudyDay.earnings }));
-
   const [mediationGroups, setMediationGroups] = useState<MediationGroup[]>(
     INITIAL_MEDIATION_GROUPS
   );
@@ -120,11 +115,11 @@ export default function App() {
 
         <main className="pb-6">
           {activePage === 'overview' && (
-            <AppOverviewPage adUnits={studyAdUnits} studyData={studyData} onNavigate={setActivePage} />
+            <AppOverviewPage adUnits={adUnits} onNavigate={setActivePage} />
           )}
 
           {activePage === 'reports' && (
-            <ReportsPage adUnits={studyAdUnits} studyData={studyData} onNavigate={setActivePage} />
+            <ReportsPage adUnits={adUnits} onNavigate={setActivePage} />
           )}
 
           {activePage === 'apps' && (
