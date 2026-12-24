@@ -41,12 +41,11 @@ export function buildStudyData(today = new Date()): StudyDay[] {
     rows = Array.from({ length: 30 }, (_, index) => {
       const progress = index / 29;
       const date = new Date(end.getTime() - (29 - index) * DAY_MS);
-      return makeDay(
-        date,
-        130 + progress * 70,
-        Math.round(78000 + progress * 42000),
-        Math.round(65000 + progress * 35000)
-      );
+      const variation = Math.sin(index * 1.73) * 0.035 + Math.cos(index * 0.61) * 0.018;
+      const earnings = index === 29 ? 213.25 : (142.35 + progress * 70.90) * (1 + variation);
+      const impressions = index === 29 ? 973534 : Math.round((648217 + progress * 325317) * (1 + variation));
+      const pageViews = index === 29 ? 834219 : Math.round((586431 + progress * 247788) * (1 + variation));
+      return makeDay(date, earnings, impressions, pageViews);
     });
   }
 
@@ -71,7 +70,7 @@ export function buildStudyData(today = new Date()): StudyDay[] {
   try {
     if (typeof window !== 'undefined') window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
   } catch {
-    // The demo still works for the current session if storage is unavailable.
+    // Sample metrics remain available for the current session if storage is unavailable.
   }
   return rows;
 }
