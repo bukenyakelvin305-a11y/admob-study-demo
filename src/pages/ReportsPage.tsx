@@ -4,10 +4,10 @@ import {
   AdUnitItem,
   COUNTRY_REPORT_DATA,
   PageId,
-  REPORT_DAILY_DATA,
 } from '../data/admobData';
+import { StudyDay, formatCount } from '../utils/studyData';
 
-type ReportMetric = 'earnings' | 'requests' | 'impressions' | 'matchRate' | 'ecpm';
+type ReportMetric = 'earnings' | 'requests' | 'impressions' | 'clicks' | 'pageViews' | 'ctr' | 'matchRate' | 'ecpm';
 
 const METRICS: {
   key: ReportMetric;
@@ -20,23 +20,30 @@ const METRICS: {
   { key: 'requests', label: 'Requests', total: '25.40k', color: '#1e8e3e', fmt: (v) => `${(v / 1000).toFixed(2)}k` },
   { key: 'impressions', label: 'Impr.', total: '15.72k', color: '#9334e6', fmt: (v) => `${(v / 1000).toFixed(2)}k` },
   { key: 'matchRate', label: 'Match rate', total: '97.81%', color: '#e37400', fmt: (v) => `${v.toFixed(2)}%` },
-  { key: 'ecpm', label: 'eCPM', total: '$7.86', color: '#00897b', fmt: (v) => `$${v.toFixed(2)}` },
+  { key: 'ecpm', label: 'RPM', total: '', color: '#00897b', fmt: (v) => `$${v.toFixed(2)}` },
+  { key: 'clicks', label: 'Clicks', total: '', color: '#c5221f', fmt: (v) => formatCount(v) },
+  { key: 'pageViews', label: 'Page views', total: '', color: '#5f6368', fmt: (v) => formatCount(v) },
+  { key: 'ctr', label: 'CTR', total: '', color: '#f9ab00', fmt: (v) => `${v.toFixed(2)}%` },
 ];
 
 interface ReportsPageProps {
   adUnits: AdUnitItem[];
   onNavigate: (page: PageId) => void;
+  studyData: StudyDay[];
 }
 
-export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
+export function ReportsPage({ adUnits, onNavigate, studyData }: ReportsPageProps) {
   const [activeMetric, setActiveMetric] = useState<ReportMetric>('earnings');
   const [dateRange, setDateRange] = useState('Last 7 days');
   const [breakdownTab, setBreakdownTab] = useState<'date' | 'adunit' | 'country'>('date');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [exported, setExported] = useState(false);
 
+  const daysToShow = dateRange === 'Last 7 days' ? 7 : dateRange === 'Last 14 days' ? 14 : 30;
+  const visibleData = studyData.slice(-daysToShow);
+  const latest = visibleData[visibleData.length - 1];
   const meta = METRICS.find((m) => m.key === activeMetric)!;
-  const values = REPORT_DAILY_DATA.map((d) => d[activeMetric]);
+  const values = visibleData.map((d) => d[activeMetric]);
   const minVal = activeMetric === 'matchRate' ? 95 : 0;
   const maxVal = activeMetric === 'matchRate' ? 100 : Math.max(...values) * 1.15;
 
@@ -49,8 +56,8 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
-  const pts = REPORT_DAILY_DATA.map((d, i) => {
-    const x = padL + (i / (REPORT_DAILY_DATA.length - 1)) * plotW;
+  const pts = visibleData.map((d, i) => {
+    const x = padL + (i / (visibleData.length - 1)) * plotW;
     const ratio = (d[activeMetric] - minVal) / (maxVal - minVal || 1);
     const y = padT + plotH - ratio * plotH;
     return { x, y, date: d.date, val: d[activeMetric] };
@@ -96,6 +103,10 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
         </button>
       </div>
 
+      <div className="border-b border-[#fce8b2] bg-[#fef7e0] px-4 py-2 text-[11px] font-medium text-[#8a5a00]">
+        DEMONSTRATION MODE · Simulated study data, not live Google AdMob account data
+      </div>
+
       {/* Date filter */}
       <div className="flex items-center justify-between border-b border-[#e0e0e0] bg-white px-4 py-2.5">
         <div className="flex items-center gap-2 text-[12.5px] text-[#5f6368]">
@@ -111,7 +122,7 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
             <option>This month</option>
           </select>
         </div>
-        <span className="text-[11.5px] text-[#5f6368]">Apr 12 – Apr 18</span>
+        <span className="text-[11.5px] text-[#5f6368]">{visibleData[0].date} – {visibleData[visibleData.length - 1].date}</span>
       </div>
 
       <div className="h-[10px] bg-[#f1f3f4]" />
@@ -134,7 +145,7 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
               >
                 <div className="text-[11px] text-[#5f6368]">{m.label}</div>
                 <div className="mt-0.5 text-[15px] font-medium text-[#202124] tabular-nums">
-                  {m.total}
+                  {m.fmt(latest[m.key])}
                 </div>
               </button>
             );
@@ -258,7 +269,7 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#f1f3f4] tabular-nums">
-                {REPORT_DAILY_DATA.map((row) => (
+                {visibleData.map((row) => (
                   <tr key={row.date}>
                     <td className="px-4 py-2.5 text-[#202124]">{row.date}</td>
                     <td className="px-3 py-2.5 text-right font-medium text-[#202124]">
@@ -277,10 +288,10 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
                 ))}
                 <tr className="border-t border-[#dadce0] bg-[#f8f9fa] font-medium">
                   <td className="px-4 py-2.5">Total</td>
-                  <td className="px-3 py-2.5 text-right">$5785.46</td>
-                  <td className="px-3 py-2.5 text-right">25.40k</td>
-                  <td className="px-3 py-2.5 text-right">15.72k</td>
-                  <td className="px-4 py-2.5 text-right">$7.86</td>
+                  <td className="px-3 py-2.5 text-right">{`$${visibleData.reduce((sum, row) => sum + row.earnings, 0).toFixed(2)}`}</td>
+                  <td className="px-3 py-2.5 text-right">{formatCount(visibleData.reduce((sum, row) => sum + row.requests, 0))}</td>
+                  <td className="px-3 py-2.5 text-right">{formatCount(visibleData.reduce((sum, row) => sum + row.impressions, 0))}</td>
+                  <td className="px-4 py-2.5 text-right">{`$${latest.ecpm.toFixed(2)}`}</td>
                 </tr>
               </tbody>
             </table>
