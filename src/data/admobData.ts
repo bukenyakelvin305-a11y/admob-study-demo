@@ -124,13 +124,13 @@ export const INITIAL_APPS: AppItem[] = [
 ];
 
 export const REPORT_DAILY_DATA: ReportDayRow[] = [
-  { date: 'DEC 12', earnings: 782.14, requests: 3410, impressions: 2105, matchRate: 97.62, ecpm: 7.72, clicks: 48 },
-  { date: 'Dec 13', earnings: 814.32, requests: 3560, impressions: 2210, matchRate: 97.78, ecpm: 7.81, clicks: 52 },
-  { date: 'Dec 14', earnings: 801.95, requests: 3490, impressions: 2150, matchRate: 97.71, ecpm: 7.79, clicks: 49 },
-  { date: 'Dec 15', earnings: 858.40, requests: 3740, impressions: 2320, matchRate: 97.94, ecpm: 7.98, clicks: 57 },
-  { date: 'Dec 16', earnings: 839.15, requests: 3680, impressions: 2275, matchRate: 97.85, ecpm: 7.91, clicks: 54 },
-  { date: 'Dec 17', earnings: 862.30, requests: 3820, impressions: 2375, matchRate: 97.92, ecpm: 8.01, clicks: 59 },
-  { date: 'Dec 18', earnings: 827.20, requests: 3700, impressions: 2285, matchRate: 97.84, ecpm: 7.82, clicks: 51 },
+  { date: 'Apr 12', earnings: 782.14, requests: 3410, impressions: 2105, matchRate: 97.62, ecpm: 7.72, clicks: 48 },
+  { date: 'Apr 13', earnings: 814.32, requests: 3560, impressions: 2210, matchRate: 97.78, ecpm: 7.81, clicks: 52 },
+  { date: 'Apr 14', earnings: 801.95, requests: 3490, impressions: 2150, matchRate: 97.71, ecpm: 7.79, clicks: 49 },
+  { date: 'Apr 15', earnings: 858.40, requests: 3740, impressions: 2320, matchRate: 97.94, ecpm: 7.98, clicks: 57 },
+  { date: 'Apr 16', earnings: 839.15, requests: 3680, impressions: 2275, matchRate: 97.85, ecpm: 7.91, clicks: 54 },
+  { date: 'Apr 17', earnings: 862.30, requests: 3820, impressions: 2375, matchRate: 97.92, ecpm: 8.01, clicks: 59 },
+  { date: 'Apr 18', earnings: 827.20, requests: 3700, impressions: 2285, matchRate: 97.84, ecpm: 7.82, clicks: 51 },
 ];
 
 export const COUNTRY_REPORT_DATA = [
@@ -193,8 +193,8 @@ export const INITIAL_BLOCKING_CATEGORIES: BlockingCategory[] = [
 ];
 
 export const PAYMENT_TRANSACTIONS: PaymentTransaction[] = [
-  { id: 'tx-1', date: 'Jan 18 - Jan 21, 2027', description: 'Current cycle estimated earnings', amount: '$5,785.46', status: 'Pending' },
-  { id: 'tx-2', date: 'Dec 21, 2026', description: 'Automatic payment: Wire transfer to •••• 4829', amount: '$4,912.80', status: 'Paid' },
-  { id: 'tx-3', date: 'Nov 21, 2026', description: 'Automatic payment: Wire transfer to •••• 4829', amount: '$4,360.15', status: 'Paid' },
-  { id: 'tx-4', date: 'Oct 21, 2026', description: 'Automatic payment: Wire transfer to •••• 4829', amount: '$3,894.50', status: 'Paid' },
+  { id: 'tx-1', date: 'Apr 1 - Apr 18, 2025', description: 'Current cycle estimated earnings', amount: '$5,785.46', status: 'Pending' },
+  { id: 'tx-2', date: 'Mar 21, 2025', description: 'Automatic payment: Wire transfer to •••• 4829', amount: '$4,912.80', status: 'Paid' },
+  { id: 'tx-3', date: 'Feb 21, 2025', description: 'Automatic payment: Wire transfer to •••• 4829', amount: '$4,360.15', status: 'Paid' },
+  { id: 'tx-4', date: 'Jan 21, 2025', description: 'Automatic payment: Wire transfer to •••• 4829', amount: '$3,894.50', status: 'Paid' },
 ];
