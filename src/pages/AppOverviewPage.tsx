@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AdUnitItem, PageId } from '../data/admobData';
-import { StudyDay, formatCount } from '../utils/studyData';
 
 function QuestionIcon({ title }: { title: string }) {
   return (
@@ -53,11 +52,9 @@ function Sparkline({
 interface AppOverviewPageProps {
   adUnits: AdUnitItem[];
   onNavigate: (page: PageId) => void;
-  studyData: StudyDay[];
 }
 
-export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewPageProps) {
-  const latest = studyData[studyData.length - 1];
+export function AppOverviewPage({ adUnits, onNavigate }: AppOverviewPageProps) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState('Top performers');
 
@@ -74,10 +71,6 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
         <h1 className="text-[22px] font-normal leading-7 text-[#3c4043]">
           App overview
         </h1>
-      </div>
-
-      <div className="flex justify-end border-b border-[#e8eaed] bg-white px-4 py-1.5">
-        <span className="text-[10px] font-medium tracking-wide text-[#80868b]">SAMPLE DATA · PRIVATE STUDY</span>
       </div>
 
       <div className="h-[10px] bg-[#f1f3f4]" />
@@ -99,10 +92,10 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   <QuestionIcon title="Estimated earnings" />
                 </div>
                 <div className="mt-2 text-[22px] font-normal leading-7 tracking-[-0.01em] text-[#202124] tabular-nums">
-                  {`$${latest.earnings.toFixed(2)}`}
+                  $5785.46
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Sample value
+                  -$13.87 (-70.15%)
                 </div>
               </div>
               <Sparkline
@@ -119,10 +112,10 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   <QuestionIcon title="Ad requests" />
                 </div>
                 <div className="mt-2 text-[22px] font-normal leading-7 tracking-[-0.01em] text-[#202124] tabular-nums">
-                  {formatCount(latest.requests)}
+                  25.40k
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#2e7d32] tabular-nums">
-                  +2.5% vs. previous day
+                  +1 (+0.02%)
                 </div>
               </div>
               <Sparkline
@@ -139,10 +132,10 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   <QuestionIcon title="Impressions" />
                 </div>
                 <div className="mt-2 text-[22px] font-normal leading-7 tracking-[-0.01em] text-[#202124] tabular-nums">
-                  {formatCount(latest.impressions)}
+                  15.72k
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  +2.5% vs. previous day
+                  -91 (-2.06%)
                 </div>
               </div>
               <Sparkline
@@ -159,10 +152,10 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   <QuestionIcon title="Match rate" />
                 </div>
                 <div className="mt-2 text-[22px] font-normal leading-7 tracking-[-0.01em] text-[#202124] tabular-nums">
-                  {`${latest.matchRate.toFixed(2)}%`}
+                  97.81%
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Sample rate
+                  -0.10% (-0.10%)
                 </div>
               </div>
               <Sparkline
@@ -175,14 +168,14 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
             <div className="flex items-center justify-between pr-1">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-[12.5px] text-[#5f6368]">
-                  <span>RPM</span>
-                  <QuestionIcon title="Estimated revenue per thousand impressions" />
+                  <span>eCPM</span>
+                  <QuestionIcon title="Effective cost per thousand impressions" />
                 </div>
                 <div className="mt-2 text-[22px] font-normal leading-7 tracking-[-0.01em] text-[#202124] tabular-nums">
-                  {`$${latest.ecpm.toFixed(2)}`}
+                  $7.86
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Calculated from earnings and impressions
+                  -$3.10 (-69.52%)
                 </div>
               </div>
               <Sparkline
@@ -190,7 +183,6 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                 currPoints="2,38 11,36 20,34 29,38 38,39 47,36 54,38"
               />
             </div>
-
           </div>
         </div>
 
