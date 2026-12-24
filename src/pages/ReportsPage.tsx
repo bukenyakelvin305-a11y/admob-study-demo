@@ -111,7 +111,7 @@ export function ReportsPage({ adUnits, onNavigate }: ReportsPageProps) {
             <option>This month</option>
           </select>
         </div>
-        <span className="text-[11.5px] text-[#5f6368]">Apr 12 – Apr 18</span>
+        <span className="text-[11.5px] text-[#5f6368]">Dec 12 – Dec 18</span>
       </div>
 
       <div className="h-[10px] bg-[#f1f3f4]" />
