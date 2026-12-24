@@ -76,12 +76,6 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
         </h1>
       </div>
 
-      <div className="border-b border-[#fce8b2] bg-[#fef7e0] px-4 py-2 text-[11px] font-medium text-[#8a5a00]">
-        DEMONSTRATION MODE · Simulated study data · Daily earnings target: $200
-      </div>
-
-      <div className="h-[10px] bg-[#f1f3f4]" />
-
       {/* Card 1: Ads activity performance */}
       <section className="border-y border-[#e0e0e0] bg-white">
         <div className="px-4 pt-5 pb-5">
@@ -102,7 +96,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {`$${latest.earnings.toFixed(2)}`}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Daily study target
+                  -$14.87 (-70.15%)
                 </div>
               </div>
               <Sparkline
@@ -122,7 +116,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {formatCount(latest.requests)}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#2e7d32] tabular-nums">
-                  +2.5% vs. previous day
+                  -1 (-0.2%)
                 </div>
               </div>
               <Sparkline
@@ -142,7 +136,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {formatCount(latest.impressions)}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  +2.5% vs. previous day
+                  -90 (-1.2%)
                 </div>
               </div>
               <Sparkline
@@ -162,7 +156,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {`${latest.matchRate.toFixed(2)}%`}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Stable study assumption
+                  -1.0% (-1.0%)
                 </div>
               </div>
               <Sparkline
@@ -182,7 +176,7 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                   {`$${latest.ecpm.toFixed(2)}`}
                 </div>
                 <div className="mt-1.5 text-[12px] leading-4 text-[#a52714] tabular-nums">
-                  Calculated from earnings and impressions
+                  -$3.10 (-69.31%)
                 </div>
               </div>
               <Sparkline
@@ -190,20 +184,6 @@ export function AppOverviewPage({ adUnits, onNavigate, studyData }: AppOverviewP
                 currPoints="2,38 11,36 20,34 29,38 38,39 47,36 54,38"
               />
             </div>
-
-            <div className="flex items-center justify-between pr-1">
-              <div className="min-w-0">
-                <div className="text-[12.5px] text-[#5f6368]">Clicks</div>
-                <div className="mt-2 text-[22px] font-normal text-[#202124] tabular-nums">{formatCount(latest.clicks)}</div>
-                <div className="mt-1.5 text-[12px] text-[#188038]">CTR {(latest.clicks / latest.impressions * 100).toFixed(2)}%</div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between pl-1">
-              <div className="min-w-0">
-                <div className="text-[12.5px] text-[#5f6368]">Page views</div>
-                <div className="mt-2 text-[22px] font-normal text-[#202124] tabular-nums">{formatCount(latest.pageViews)}</div>
-                <div className="mt-1.5 text-[12px] text-[#188038]">Daily study data</div>
-              </div>
             </div>
           </div>
         </div>
